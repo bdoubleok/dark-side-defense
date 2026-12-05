@@ -21,6 +21,7 @@
             --neon-purple: #b10fff;
             --cyber-green: #00ff88;
             --warning-red: #ff0055;
+            --warning-red-text: #ff7aa2; /* #ff0055 fails 4.5:1 as text on the dark magenta panels */
             --steel-gray: #2a2f4a;
             --text-primary: #e8edf5;
             --text-secondary: #8b93b0;
@@ -349,7 +350,7 @@
         .tag.avoid {
             background: rgba(255, 0, 85, 0.15);
             border: 1px solid rgba(255, 0, 85, 0.4);
-            color: var(--warning-red);
+            color: var(--warning-red-text);
         }
 
         .tag.general {
@@ -517,7 +518,7 @@
         .toggle-btn.active {
             background: linear-gradient(135deg, rgba(255, 0, 85, 0.2), rgba(177, 15, 255, 0.2));
             border-color: var(--warning-red);
-            color: var(--warning-red);
+            color: var(--warning-red-text);
             box-shadow: 0 0 20px rgba(255, 0, 85, 0.3);
         }
 
@@ -533,7 +534,7 @@
         .decision-tree-title {
             font-size: 1.3rem;
             font-weight: 700;
-            color: var(--warning-red);
+            color: var(--warning-red-text);
             margin-bottom: 1rem;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -565,7 +566,7 @@
         }
 
         .check-status.fail {
-            color: var(--warning-red);
+            color: var(--warning-red-text);
         }
 
         .check-status.pending {
@@ -592,7 +593,7 @@
         .decision-result.denied {
             background: rgba(255, 0, 85, 0.15);
             border: 2px solid var(--warning-red);
-            color: var(--warning-red);
+            color: var(--warning-red-text);
         }
 
         .decision-result-detail {
@@ -646,7 +647,7 @@
         .tracker-title {
             font-size: 1.1rem;
             font-weight: 700;
-            color: var(--warning-red);
+            color: var(--warning-red-text);
             text-transform: uppercase;
             letter-spacing: 1.5px;
         }
@@ -656,7 +657,7 @@
             background: rgba(255, 0, 85, 0.2);
             border: 2px solid var(--warning-red);
             border-radius: 6px;
-            color: var(--warning-red);
+            color: var(--warning-red-text);
             font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
@@ -698,7 +699,7 @@
         .tracker-stat-value {
             font-size: 1.8rem;
             font-weight: 700;
-            color: var(--warning-red);
+            color: var(--warning-red-text);
         }
 
         .tracker-stat-label {
@@ -709,13 +710,13 @@
         }
 
         .pressure-card {
-            border-left: 4px solid var(--warning-red) !important;
+            border-color: rgba(255, 0, 85, 0.5) !important;
         }
 
         .pressure-card .formation-tag {
             background: rgba(255, 0, 85, 0.15);
             border-color: var(--warning-red);
-            color: var(--warning-red);
+            color: var(--warning-red-text);
         }
 
         .pressure-type {
@@ -846,7 +847,7 @@
         .tag.hash-avoid {
             background: rgba(255, 0, 85, 0.15);
             border: 2px solid var(--warning-red);
-            color: var(--warning-red);
+            color: var(--warning-red-text);
             font-weight: 700;
         }
 
@@ -895,7 +896,7 @@
 
         .success-btn.failure {
             background: rgba(255, 0, 85, 0.2);
-            color: var(--warning-red);
+            color: var(--warning-red-text);
             border: 1px solid var(--warning-red);
         }
 
@@ -935,7 +936,7 @@
             padding: 1rem;
             background: rgba(42, 47, 74, 0.4);
             border-radius: 6px;
-            border-left: 3px solid var(--electric-blue);
+            border: 1px solid rgba(0, 212, 255, 0.25);
         }
 
         .alignment-content.hidden {
@@ -1247,6 +1248,30 @@
         @media (min-width: 769px) {
             .note-toggle { cursor: default; pointer-events: none; }
         }
+
+        /* ===== Polish ===== */
+        button { font-family: inherit; line-height: 1.2; }
+        .tracker-actions { display: flex; gap: 0.5rem; }
+        button.alignment-toggle { display: block; width: 100%; }
+        .log-btn-quiet { background: rgba(255, 0, 85, 0.15); border-color: rgba(255, 0, 85, 0.5); }
+        /* Readable red: #ff0055 measured 3.4–3.8:1 on the active toggle; this clears 4.5:1. */
+        .toggle-btn.active { box-shadow: 0 4px 14px rgba(255, 0, 85, 0.22); }
+        .status-icon { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 0.35em; }
+        .toggle-btn:focus-visible, .log-btn:focus-visible, .quick-btn:focus-visible,
+        .success-btn:focus-visible, .alignment-toggle:focus-visible {
+            outline: 2px solid var(--electric-blue);
+            outline-offset: 2px;
+        }
+        @media (min-width: 769px) {
+            .nav-container { padding-left: 1rem; padding-right: 1rem; }
+        }
+        @media (max-width: 768px) {
+            .log-btn, .quick-btn { min-height: 44px; }
+            .tracker-header { flex-wrap: wrap; gap: 0.75rem; }
+            .tracker-title { flex-basis: 100%; }
+            .tracker-actions .log-btn { flex: 1; white-space: nowrap; }
+            .success-btn { min-width: 44px; min-height: 44px; font-size: 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -1373,16 +1398,16 @@
         <div class="filter-result" id="filterResult" hidden></div>
 
         <div class="view-toggle" id="viewToggle" style="display: none;">
-            <div class="toggle-btn active" id="coveragesToggle" onclick="switchView('coverages')">
+            <button type="button" class="toggle-btn active" id="coveragesToggle" onclick="switchView('coverages')">
                 Coverages
-            </div>
-            <div class="toggle-btn" id="pressuresToggle" onclick="switchView('pressures')">
+            </button>
+            <button type="button" class="toggle-btn" id="pressuresToggle" onclick="switchView('pressures')">
                 Pressures
-            </div>
+            </button>
         </div>
 
         <div class="decision-tree" id="decisionTree" style="display: none;">
-            <div class="decision-tree-title">🎯 Should You Pressure?</div>
+            <div class="decision-tree-title">Should You Pressure?</div>
             <div id="decisionChecks"></div>
             <div id="decisionResult"></div>
         </div>
@@ -1397,10 +1422,10 @@
 
         <div class="pressure-tracker" id="pressureTracker" style="display: none;">
             <div class="tracker-header">
-                <div class="tracker-title">📊 Pressure Log</div>
-                <div style="display: flex; gap: 0.5rem;">
-                    <div class="log-btn" onclick="showLogDialog()">+ Log Pressure</div>
-                    <div class="log-btn" style="background: rgba(255, 0, 85, 0.15); border-color: rgba(255, 0, 85, 0.5);" onclick="clearPressureLog()">Clear Log</div>
+                <div class="tracker-title">Pressure Log</div>
+                <div class="tracker-actions">
+                    <button type="button" class="log-btn" onclick="showLogDialog()">+ Log Pressure</button>
+                    <button type="button" class="log-btn log-btn-quiet" onclick="clearPressureLog()">Clear Log</button>
                 </div>
             </div>
             <div class="pressure-log-list" id="pressureLogList">
@@ -2443,7 +2468,8 @@ const personnelData = {
             buttonsDiv.innerHTML = '';
             
             // Add "All" button
-            const allBtn = document.createElement('div');
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
             allBtn.className = `formation-btn ${selectedFormation === 'all' ? 'active' : ''}`;
             allBtn.textContent = 'All Formations';
             allBtn.onclick = () => setFormationFilter('all');
@@ -2451,7 +2477,8 @@ const personnelData = {
             
             // Add button for each formation
             formations.forEach(formation => {
-                const btn = document.createElement('div');
+                const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = `formation-btn ${selectedFormation === formation ? 'active' : ''}`;
                 btn.textContent = formation;
                 btn.onclick = () => setFormationFilter(formation);
@@ -3377,6 +3404,12 @@ const personnelData = {
             
             // Show/hide pressure tracker
             document.getElementById('pressureTracker').style.display = view === 'pressures' ? 'block' : 'none';
+
+            // Coverage filters don't apply to pressures; hide them there.
+            if (view === 'pressures') {
+                document.getElementById('hashFilter').style.display = 'none';
+                document.getElementById('filterResult').hidden = true;
+            }
             
             // Render appropriate content
             if (view === 'pressures') {
@@ -3401,7 +3434,7 @@ const personnelData = {
                 ];
                 resultDiv.innerHTML = `
                     <div class="decision-result denied">
-                        ❌ DO NOT PRESSURE ON STANDARD DOWNS
+                        ${ICON_X}DO NOT PRESSURE ON STANDARD DOWNS
                         <div class="decision-result-detail">
                             Macdonald blitzes 0% on 1st down. Use straight 4-man rush with Cover 3 Match (40%).
                         </div>
@@ -3411,29 +3444,29 @@ const personnelData = {
                 checksDiv.innerHTML = `
                     <div class="check-item">
                         <div class="check-label">Down & Distance</div>
-                        <div class="check-status pass">✅ ${situation === 'passingDownsMedium' ? '3rd & 7-10' : '3rd & 11+'}</div>
+                        <div class="check-status pass">${ICON_CHECK}${situation === 'passingDownsMedium' ? '3rd & 7-10' : '3rd & 11+'}</div>
                     </div>
                     <div class="check-item">
                         <div class="check-label">QB Quality</div>
                         <div class="quick-selector">
-                            <div class="quick-btn" onclick="setQBQuality('elite')">Elite</div>
-                            <div class="quick-btn" onclick="setQBQuality('average')">Average</div>
-                            <div class="quick-btn" onclick="setQBQuality('backup')">Backup</div>
+                            <button type="button" class="quick-btn" onclick="setQBQuality('elite')">Elite</button>
+                            <button type="button" class="quick-btn" onclick="setQBQuality('average')">Average</button>
+                            <button type="button" class="quick-btn" onclick="setQBQuality('backup')">Backup</button>
                         </div>
                     </div>
                     <div class="check-item">
                         <div class="check-label">Last 3 Plays</div>
                         <div class="quick-selector">
-                            <div class="quick-btn" onclick="setLastPlays('zones')">3+ Zones</div>
-                            <div class="quick-btn" onclick="setLastPlays('mixed')">Mixed</div>
-                            <div class="quick-btn" onclick="setLastPlays('blitz')">Blitzed</div>
+                            <button type="button" class="quick-btn" onclick="setLastPlays('zones')">3+ Zones</button>
+                            <button type="button" class="quick-btn" onclick="setLastPlays('mixed')">Mixed</button>
+                            <button type="button" class="quick-btn" onclick="setLastPlays('blitz')">Blitzed</button>
                         </div>
                     </div>
                     <div class="check-item">
                         <div class="check-label">4-Man Rush Working?</div>
                         <div class="quick-selector">
-                            <div class="quick-btn" onclick="setRushWorking('yes')">Yes</div>
-                            <div class="quick-btn" onclick="setRushWorking('no')">No</div>
+                            <button type="button" class="quick-btn" onclick="setRushWorking('yes')">Yes</button>
+                            <button type="button" class="quick-btn" onclick="setRushWorking('no')">No</button>
                         </div>
                     </div>
                 `;
@@ -3441,7 +3474,7 @@ const personnelData = {
             } else if (situation === 'redZone' || situation === 'twoMinute' || situation === 'vsHeavyJumbo') {
                 resultDiv.innerHTML = `
                     <div class="decision-result denied">
-                        ❌ NO PRESSURE RECOMMENDED
+                        ${ICON_X}NO PRESSURE RECOMMENDED
                         <div class="decision-result-detail">
                             ${situation === 'redZone' ? 'Red zone = compressed field. Stick to coverages.' : 
                               situation === 'vsHeavyJumbo' ? 'Heavy personnel = need size. Straight 4-man rush.' :
@@ -3511,7 +3544,7 @@ const personnelData = {
                 
                 resultDiv.innerHTML = `
                     <div class="decision-result denied">
-                        ❌ DO NOT PRESSURE
+                        ${ICON_X}DO NOT PRESSURE
                         <div class="decision-result-detail">
                             ${reason}<br>
                             Recommended: Cover 4 Palms (20%) or Cover 3 Match (25%)
@@ -3521,7 +3554,7 @@ const personnelData = {
             } else {
                 resultDiv.innerHTML = `
                     <div class="decision-result approved">
-                        ✅ ALL CHECKS PASS - PRESSURE NOW
+                        ${ICON_CHECK}ALL CHECKS PASS - PRESSURE NOW
                         <div class="decision-result-detail">
                             Recommended: Tex Stunt (20%) or Sim Pressure 3 (10%)<br>
                             ${lastPlays === 'zones' ? 'Perfect time after 3+ zones!' : ''}
@@ -3567,7 +3600,7 @@ const personnelData = {
                 card.innerHTML = `
                     <div class="play-header">
                         <div class="play-title-group">
-                            <span class="formation-tag">🔥 ${play.formation}</span>
+                            <span class="formation-tag">${play.formation}</span>
                             <div class="play-name">${play.name}<span class="pressure-type">${play.type}</span></div>
                             <div class="coverage-type">${play.coverage}</div>
                         </div>
@@ -3637,9 +3670,9 @@ const personnelData = {
                         <span class="success-indicator ${p.success}"></span>
                         Q${p.quarter}, ${p.time} - ${p.name}
                         <div style="float: right;">
-                            <span class="success-btn success" onclick="updatePressureSuccess(${index}, 'success')" title="Success">✓</span>
-                            <span class="success-btn neutral" onclick="updatePressureSuccess(${index}, 'neutral')" title="Neutral">-</span>
-                            <span class="success-btn failure" onclick="updatePressureSuccess(${index}, 'failure')" title="Failure">✗</span>
+                            <button type="button" class="success-btn success" onclick="updatePressureSuccess(${index}, 'success')" title="Success" aria-label="Mark Success">✓</button>
+                            <button type="button" class="success-btn neutral" onclick="updatePressureSuccess(${index}, 'neutral')" title="Neutral" aria-label="Mark Neutral">-</button>
+                            <button type="button" class="success-btn failure" onclick="updatePressureSuccess(${index}, 'failure')" title="Failure" aria-label="Mark Failure">✗</button>
                         </div>
                     </div>
                 `).join('');
@@ -3708,6 +3741,26 @@ const personnelData = {
                 selector.scrollTo({ left: active.offsetLeft - 12, behavior: 'smooth' });
             }
         }
+
+        // Keep aria-pressed in step with the .active/.selected classes the
+        // existing handlers already toggle, so screen readers hear state.
+        (function syncPressedState() {
+            const SEL = '.toggle-btn, .quick-btn, .formation-btn';
+            const sync = el => el.setAttribute('aria-pressed', el.classList.contains('active') || el.classList.contains('selected'));
+            new MutationObserver(muts => muts.forEach(m => {
+                if (m.type === 'attributes' && m.target.matches && m.target.matches(SEL)) sync(m.target);
+                m.addedNodes && m.addedNodes.forEach(n => {
+                    if (n.nodeType !== 1) return;
+                    if (n.matches(SEL)) sync(n);
+                    n.querySelectorAll(SEL).forEach(sync);
+                });
+            })).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+            document.addEventListener('DOMContentLoaded', () => document.querySelectorAll(SEL).forEach(sync));
+        })();
+
+        // One drawn icon pair for pass/fail states (replaces emoji).
+        const ICON_CHECK = '<svg class="status-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const ICON_X = '<svg class="status-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
         let noteExpanded = false; // guidance note stays open across re-renders once opened
 
@@ -3825,9 +3878,9 @@ const personnelData = {
                 if (alignment) {
                     const alignmentId = `alignment-${index}`;
                     alignmentHTML = `
-                        <div class="alignment-toggle" onclick="toggleAlignment('${alignmentId}')">
+                        <button type="button" class="alignment-toggle" onclick="toggleAlignment('${alignmentId}')">
                             ▼ Show DL Alignment
-                        </div>
+                        </button>
                         <div id="${alignmentId}" class="alignment-content hidden">
                             <div class="alignment-front">🔧 ${alignment.front}</div>
                             <div class="alignment-list">
@@ -4310,6 +4363,17 @@ const personnelData = {
 #playbook-reference .v4-mint-table { width: 100%; font-size: .82rem; border-collapse: collapse; margin-top: .5rem; }
 #playbook-reference .v4-mint-table th, #playbook-reference .v4-mint-table td { padding: .4rem; text-align: left; border-bottom: 1px solid var(--border); }
 #playbook-reference .v4-mint-table th { color: var(--muted); font-weight: 600; }
+/* Polish: legibility floor (11px+) and full-border accents instead of top stripes */
+#playbook-reference .tag, #playbook-reference .badge, #playbook-reference .v4-stat,
+#playbook-reference .v4-type-pill, #playbook-reference .v4-play-tag,
+#playbook-reference .v4-read-cell .tag,
+#playbook-reference .v4-pri-critical, #playbook-reference .v4-pri-high, #playbook-reference .v4-pri-std { font-size: .72rem; }
+#playbook-reference .eco-card { border-top-width: 1px; }
+#playbook-reference .eco-card.pound { border-color: var(--pound); }
+#playbook-reference .eco-card.stuff { border-color: var(--stuff); }
+#playbook-reference .eco-card.lock { border-color: var(--lock); }
+#playbook-reference .eco-card.danger { border-color: var(--danger); }
+#playbook-reference .eco-card.pack { border-color: var(--pack); }
 </style>
 
 <div id="playbook-reference">
