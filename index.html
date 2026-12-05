@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0e27">
     <title>Dark Side Defense - Complete Game Plan</title>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
@@ -1029,6 +1030,136 @@
         .formation-btn:active {
             transform: scale(0.97);
         }
+
+        /* ===== Phone-first in-game layout (adapt) =====
+           Used mid-game on a phone beside the TV: situation strip stays
+           pinned and one thumb-swipe away; first call lands in view. */
+        .situation-btn {
+            font: inherit;
+            color: inherit;
+            text-align: left;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .situation-btn:focus-visible,
+        .formation-btn:focus-visible,
+        .toggle-btn:focus-visible,
+        .filter-radio:focus-within {
+            outline: 2px solid var(--electric-blue);
+            outline-offset: 2px;
+        }
+        ::selection { background: rgba(0, 212, 255, 0.35); color: var(--text-primary); }
+        #playCountTitle { scroll-margin-top: 5.5rem; }
+        /* overflow-x:hidden on body turns it into a scroll container and
+           silently disables position:sticky; clip trims overflow without that. */
+        @media (max-width: 768px) { body { overflow: visible; overflow-x: clip; } }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+            }
+
+            header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 0.15rem 0.75rem;
+                text-align: left;
+                margin: 0 0 0.75rem;
+                padding-top: env(safe-area-inset-top);
+                animation: none;
+            }
+            h1 { font-size: 1.6rem; line-height: 1.1; margin: 0; letter-spacing: 1.5px; }
+            .subtitle { font-size: 0.7rem; letter-spacing: 1.5px; }
+            header > div:last-child { flex-basis: 100%; margin-top: 0 !important; font-size: 0.7rem !important; }
+
+            .philosophy-panel { padding: 0.75rem 1rem; margin-bottom: 0.75rem; border-width: 1px; }
+            .philosophy-header { margin-bottom: 0; min-height: 44px; }
+            .philosophy-grid:not(.hidden) { margin-top: 0.75rem; }
+            .philosophy-title { font-size: 1rem; }
+            .toggle-icon { font-size: 1.1rem; }
+
+            /* Sticky, swipeable situation strip */
+            .nav-container {
+                margin: 0 -0.75rem 1rem;
+                padding: 0.5rem 0;
+                border-bottom-width: 1px;
+            }
+            .nav-container .section-title { display: none; }
+            .situation-selector {
+                display: flex;
+                gap: 0.5rem;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scroll-snap-type: x proximity;
+                scroll-padding-inline: 0.75rem;
+                padding: 0.25rem 0.75rem;
+                scrollbar-width: none;
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent);
+                        mask-image: linear-gradient(90deg, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent);
+            }
+            .situation-selector::-webkit-scrollbar { display: none; }
+            .situation-btn {
+                flex: 0 0 auto;
+                width: auto;
+                min-height: 44px;
+                padding: 0.55rem 0.9rem;
+                border-width: 1px;
+                border-color: rgba(139, 147, 176, 0.25);
+                border-radius: 999px;
+                scroll-snap-align: start;
+                backdrop-filter: none;
+                display: flex;
+                align-items: center;
+            }
+            .situation-btn .label { display: none; }
+            .situation-btn .title { font-size: 1rem; white-space: nowrap; line-height: 1; }
+            .situation-btn.active { box-shadow: 0 2px 10px rgba(0, 212, 255, 0.35); }
+
+            .coverage-note { padding: 0.9rem 1rem; font-size: 0.95rem; margin-bottom: 1rem; }
+
+            /* Filters: segmented rows instead of stacked radio lists */
+            .hash-filter { padding: 1rem; margin-bottom: 1rem; border-width: 1px; }
+            .filter-title { font-size: 1rem; margin-bottom: 0.75rem; }
+            .filter-grid { gap: 0.75rem; margin-bottom: 0.75rem; }
+            .filter-section { padding: 0; background: none; }
+            .filter-label { font-size: 0.75rem; margin-bottom: 0.4rem; color: var(--text-secondary); }
+            .filter-options { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+            .filter-radio {
+                min-height: 44px;
+                padding: 0 0.85rem;
+                border: 1px solid rgba(139, 147, 176, 0.3);
+                border-radius: 999px;
+                background: rgba(42, 47, 74, 0.5);
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .filter-radio input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+            .filter-radio label { font-size: 0.95rem; color: var(--text-primary); }
+            .filter-radio:has(input:checked) {
+                border-color: var(--electric-blue);
+                background: rgba(0, 212, 255, 0.18);
+            }
+            .filter-radio:has(input:checked) label { color: var(--electric-blue); font-weight: 700; }
+
+            .formation-selector { padding: 0.9rem; margin-bottom: 1rem; border-width: 1px; }
+            .formation-btn { min-height: 44px; font-size: 0.85rem; touch-action: manipulation; }
+            .view-toggle { margin-bottom: 1rem; }
+            .toggle-btn { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+
+            .section-title { font-size: 1rem; margin-bottom: 0.75rem; }
+        }
+
+        @media (hover: none) {
+            .filter-radio:hover { background: rgba(42, 47, 74, 0.5); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before, header { animation: none; }
+            .situation-btn, .toggle-icon { transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -1042,7 +1173,7 @@
         </header>
 
         <div class="philosophy-panel">
-            <div class="philosophy-header" onclick="togglePhilosophy()">
+            <div class="philosophy-header" role="button" tabindex="0" aria-controls="philosophyContent" onclick="togglePhilosophy()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePhilosophy();}">
                 <div class="philosophy-title">Core Philosophy</div>
                 <div class="toggle-icon" id="philosophyIcon">▼</div>
             </div>
@@ -3124,6 +3255,11 @@ const personnelData = {
         }
 
         function init() {
+            // Philosophy is study material; keep it folded on the in-game phone view.
+            if (isPhoneLayout()) {
+                document.getElementById('philosophyContent').classList.add('hidden');
+                document.getElementById('philosophyIcon').classList.add('collapsed');
+            }
             renderSituationSelector();
             renderPlays();
             renderStats();
@@ -3441,8 +3577,10 @@ const personnelData = {
 
             Object.keys(gamePlanData).forEach(key => {
                 const situation = gamePlanData[key];
-                const btn = document.createElement('div');
+                const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = `situation-btn ${key === currentSituation ? 'active' : ''}`;
+                btn.setAttribute('aria-pressed', key === currentSituation ? 'true' : 'false');
                 btn.innerHTML = `
                     <div class="label">Situation</div>
                     <div class="title">${situation.label}</div>
@@ -3459,10 +3597,23 @@ const personnelData = {
                     renderSituationSelector();
                     renderPlays();
                     renderStats();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    if (isPhoneLayout()) {
+                        // Land on the calls, not the page top; the strip stays pinned.
+                        document.getElementById('playCountTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
                 };
                 selector.appendChild(btn);
             });
+            const active = selector.querySelector('.situation-btn.active');
+            if (active && isPhoneLayout()) {
+                selector.scrollTo({ left: active.offsetLeft - 12, behavior: 'smooth' });
+            }
+        }
+
+        function isPhoneLayout() {
+            return window.matchMedia('(max-width: 768px)').matches;
         }
 
         function renderPlays() {
