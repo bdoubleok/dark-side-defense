@@ -1160,6 +1160,93 @@
             body::before, header { animation: none; }
             .situation-btn, .toggle-icon { transition: none; }
         }
+
+        /* ===== Distill: one decision path above the calls ===== */
+        .coverage-note { border-left: 0; border: 1px solid rgba(177, 15, 255, 0.45); }
+        .note-toggle {
+            all: unset;
+            display: block;
+            width: 100%;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .note-toggle:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 4px; border-radius: 4px; }
+        .note-toggle strong { margin-bottom: 0.35rem; }
+
+        .hash-filter > summary { list-style: none; cursor: pointer; }
+        .hash-filter > summary::-webkit-details-marker { display: none; }
+        .filter-summary {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+            min-height: 44px;
+            align-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .filter-summary .filter-title { margin: 0; }
+        .filter-state { color: var(--text-primary); font-size: 0.95rem; font-weight: 600; flex: 1; }
+        .filter-summary::after {
+            content: '';
+            width: 0.55rem; height: 0.55rem;
+            border-right: 2px solid var(--electric-blue);
+            border-bottom: 2px solid var(--electric-blue);
+            transform: rotate(45deg) translateY(-0.2rem);
+            transition: transform 0.2s ease-out;
+            align-self: center;
+        }
+        .hash-filter[open] > .filter-summary::after { transform: rotate(-135deg); }
+        .hash-filter[open] > .filter-summary { margin-bottom: 1.25rem; }
+        .filter-summary:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 4px; border-radius: 4px; }
+
+        /* Formation picker now lives inside the filter panel: no card-in-card */
+        .hash-filter .formation-selector {
+            background: none; border: 0; border-radius: 0; padding: 0; margin: 1rem 0 0;
+        }
+        .hash-filter .selector-label { color: var(--text-primary); font-size: 0.85rem; }
+
+        .filter-result { margin: 0 0 1.5rem; }
+        .filter-result strong { margin-bottom: 0; }
+        .filter-result .why { margin-top: 0.25rem; color: var(--text-secondary); }
+        .filter-result .why > summary { list-style: none; gap: 0.75rem; }
+        .filter-result .why > summary::-webkit-details-marker { display: none; }
+        .filter-result .why > summary::after {
+            content: ''; width: 0.45rem; height: 0.45rem;
+            border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+            transform: rotate(45deg) translateY(-0.15rem); transition: transform 0.2s ease-out;
+        }
+        .filter-result .why[open] > summary::after { transform: rotate(-135deg); }
+        .filter-result .why > div:first-of-type { margin-top: 0.25rem !important; }
+        /* Inline emphasis inside the reasoning stays inline (the headline rule was leaking). */
+        .filter-result .why strong {
+            display: inline; margin: 0; font-size: inherit;
+            text-transform: none; letter-spacing: 0; color: var(--text-primary);
+        }
+        .filter-result .why > summary {
+            cursor: pointer; min-height: 44px; display: flex; align-items: center;
+            font-weight: 700; color: var(--text-primary); text-transform: uppercase;
+            letter-spacing: 1px; font-size: 0.8rem;
+        }
+        .filter-result .why > summary:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+
+        @media (max-width: 768px) {
+            .coverage-note { padding: 0.75rem 1rem; }
+            .note-toggle[aria-expanded="false"] .note-text {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .hash-filter { padding: 0.5rem 1rem; }
+            .hash-filter[open] { padding-bottom: 1rem; }
+            .filter-summary .filter-title { font-size: 0.8rem; color: var(--text-secondary); flex-basis: 100%; }
+            .hash-filter[open] > .filter-summary { margin-bottom: 0.75rem; }
+            .hash-filter .selector-label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.4rem; }
+            .filter-result { padding: 0.75rem 1rem; margin-bottom: 1rem; }
+        }
+        @media (min-width: 769px) {
+            .note-toggle { cursor: default; pointer-events: none; }
+        }
     </style>
 </head>
 <body>
@@ -1212,8 +1299,11 @@
 
         <div id="coverageNote" class="coverage-note" style="display: none;"></div>
 
-        <div class="hash-filter" id="hashFilter" style="display: none;">
-            <div class="filter-title">🎯 Situation Filter</div>
+        <details class="hash-filter" id="hashFilter" style="display: none;">
+            <summary class="filter-summary">
+                <span class="filter-title">Situation Filter</span>
+                <span class="filter-state" id="filterState">Middle hash · Any formation</span>
+            </summary>
             <div class="filter-grid">
                 <div class="filter-section">
                     <div class="filter-label">Hash Position</div>
@@ -1275,20 +1365,19 @@
                     </div>
                 </div>
             </div>
-            <div class="filter-result" id="filterResult"></div>
-        </div>
-
-        <div class="formation-selector" id="formationSelector" style="display: none;">
-            <div class="selector-label">💠 Show Plays From Formation:</div>
-            <div class="formation-buttons" id="formationButtons"></div>
-        </div>
+            <div class="formation-selector" id="formationSelector" style="display: none;">
+                <div class="selector-label">Show plays from formation</div>
+                <div class="formation-buttons" id="formationButtons"></div>
+            </div>
+        </details>
+        <div class="filter-result" id="filterResult" hidden></div>
 
         <div class="view-toggle" id="viewToggle" style="display: none;">
             <div class="toggle-btn active" id="coveragesToggle" onclick="switchView('coverages')">
                 Coverages
             </div>
             <div class="toggle-btn" id="pressuresToggle" onclick="switchView('pressures')">
-                🔥 Pressures
+                Pressures
             </div>
         </div>
 
@@ -2859,11 +2948,15 @@ const personnelData = {
             const resultDiv = document.getElementById('filterResult');
             const { position, formationType, strength } = hashState;
             
+            updateFilterSummary();
             if (formationType === 'none') {
-                resultDiv.innerHTML = '<div style="color: var(--text-secondary); text-align: center;">Select a formation type to see recommendations</div>';
+                // Nothing to recommend yet; the closed filter row already says so.
+                resultDiv.innerHTML = '';
+                resultDiv.hidden = true;
                 resultDiv.classList.remove('active');
                 return;
             }
+            resultDiv.hidden = false;
 
             let recommendation = '';
             let reasoning = '';
@@ -2961,17 +3054,18 @@ const personnelData = {
             }
 
             // Build complete result
-            let resultHTML = `<strong>🎯 RECOMMENDED: ${recommendation}</strong>`;
+            let resultHTML = `<strong>Recommended: ${recommendation}</strong>`;
+            let whyHTML = '';
             
             if (reasoning) {
-                resultHTML += `<div style="margin-top: 0.8rem; color: var(--text-secondary); line-height: 1.6;">${reasoning}</div>`;
+                whyHTML += `<div style="margin-top: 0.8rem; color: var(--text-secondary); line-height: 1.6;">${reasoning}</div>`;
             }
             
             if (safetyAlignment) {
-                resultHTML += `
+                whyHTML += `
                     <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(139, 147, 176, 0.2);">
                         <div style="font-size: 0.9rem; font-weight: 700; color: var(--neon-purple); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">
-                            🛡️ Safety Alignment
+                            Safety Alignment
                         </div>
                         <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
                             ${safetyAlignment}
@@ -2981,10 +3075,10 @@ const personnelData = {
             }
             
             if (dlFront) {
-                resultHTML += `
+                whyHTML += `
                     <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(139, 147, 176, 0.2);">
                         <div style="font-size: 0.9rem; font-weight: 700; color: var(--electric-blue); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">
-                            🔧 DL Front
+                            DL Front
                         </div>
                         <div style="font-size: 0.85rem; color: var(--text-secondary);">
                             ${dlFront}
@@ -2993,6 +3087,9 @@ const personnelData = {
                 `;
             }
 
+            if (whyHTML) {
+                resultHTML += `<details class="why"><summary>Why · safeties · DL front</summary>${whyHTML}</details>`;
+            }
             resultDiv.innerHTML = resultHTML;
         }
 
@@ -3260,6 +3357,7 @@ const personnelData = {
                 document.getElementById('philosophyContent').classList.add('hidden');
                 document.getElementById('philosophyIcon').classList.add('collapsed');
             }
+            if (!isPhoneLayout()) document.getElementById('hashFilter').open = true;
             renderSituationSelector();
             renderPlays();
             renderStats();
@@ -3582,7 +3680,6 @@ const personnelData = {
                 btn.className = `situation-btn ${key === currentSituation ? 'active' : ''}`;
                 btn.setAttribute('aria-pressed', key === currentSituation ? 'true' : 'false');
                 btn.innerHTML = `
-                    <div class="label">Situation</div>
                     <div class="title">${situation.label}</div>
                 `;
                 btn.onclick = () => {
@@ -3610,6 +3707,21 @@ const personnelData = {
             if (active && isPhoneLayout()) {
                 selector.scrollTo({ left: active.offsetLeft - 12, behavior: 'smooth' });
             }
+        }
+
+        let noteExpanded = false; // guidance note stays open across re-renders once opened
+
+        function updateFilterSummary() {
+            const el = document.getElementById('filterState');
+            if (!el) return;
+            const { position, formationType, strength } = hashState;
+            const forms = { trips: '3x1 Trips', spread: '2x2 Spread', teattached: '2x2 TE Attached', empty: 'Empty' };
+            const parts = [`${position[0].toUpperCase() + position.slice(1)} hash`];
+            let form = forms[formationType] || 'Any formation';
+            if (forms[formationType] && strength !== 'none') form += strength === 'field' ? ' to field' : ' to boundary';
+            parts.push(form);
+            if (typeof selectedFormation !== 'undefined' && selectedFormation !== 'all') parts.push(selectedFormation);
+            el.textContent = parts.join(' · ');
         }
 
         function isPhoneLayout() {
@@ -3653,7 +3765,7 @@ const personnelData = {
             
             if (situation.coverageNote) {
                 coverageNote.style.display = 'block';
-                coverageNote.innerHTML = `<strong>Strategic Guidance:</strong> ${situation.coverageNote}`;
+                coverageNote.innerHTML = `<button type="button" class="note-toggle" aria-expanded="${noteExpanded}" onclick="noteExpanded = !noteExpanded; this.setAttribute('aria-expanded', noteExpanded)"><strong>Strategic Guidance</strong><span class="note-text">${situation.coverageNote}</span></button>`;
             } else {
                 coverageNote.style.display = 'none';
             }
@@ -3662,8 +3774,9 @@ const personnelData = {
             document.getElementById('decisionTree').style.display = 'none';
             document.getElementById('pressureTracker').style.display = 'none';
             
-            // Update hash filter result
+            // Update hash filter result (also refreshes the filter summary row)
             updateHashFilter();
+            updateFilterSummary();
             
             grid.innerHTML = '';
 
