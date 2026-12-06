@@ -427,6 +427,37 @@
         .m-spare { color: var(--text-secondary); font-weight: 400; }
         .macro-foot { color: var(--text-secondary); font-size: 0.8rem; margin: 0.75rem 0 0; }
 
+        .src {
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+        .src-kind {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 0.25rem;
+        }
+        .src-data .src-kind { color: var(--cyber-green); }
+        .src-mix .src-kind { color: var(--electric-blue); }
+        .src-book .src-kind { color: #c4b5fd; }
+        .src-none .src-kind { color: #f7c948; }
+        .legacy-banner {
+            grid-column: 1 / -1;
+            border: 1px solid rgba(247, 201, 72, 0.45);
+            background: rgba(247, 201, 72, 0.08);
+            border-radius: 12px;
+            padding: 0.9rem 1.1rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+        .legacy-banner strong { display: block; color: #f7c948; margin-bottom: 0.25rem; }
+        .situation-btn.legacy .title { color: var(--text-secondary); }
+        .legacy-mark { color: #f7c948; margin-left: 0.35rem; font-size: 0.8em; }
+
         .stats-panel {
             background: var(--glass-bg);
             border: 2px solid rgba(139, 147, 176, 0.2);
@@ -1514,14 +1545,18 @@ const gamePlanData = {
     standardDowns: {
         "label": "1st & 10",
         "subtitle": "Also 2nd & 4–6 · Stay in Nickel",
-        "coverageNote": "Cover 3 first, Cover 6 second, then Cover 2, then Cover 4. Cover 1 stays out of the early-down rotation. 2nd & 4–6 uses the same list without Cover 6. Seattle tendency, not a call (SümerBrain, 1st & 10 dropbacks, 2026 Wk 1–10): Cover 3 37 of 108, Cover 6 33, Cover 4 18, Cover 2 15, Cover 1 3. Cover 3 took 19 of 29 in Wk 9–10; two games is too few to reorder slots 2–4.",
+        "coverageNote": "Order = Seattle's share of all snaps here (runs + dropbacks), because the coverage is called before the snap. 1st & 10, 185 snaps (2026 runs Wk 1–7 + dropbacks Wk 1–10): Cover 3 64 (35%), Cover 6 45 (24%), Cover 2 38 (21%), Cover 4 29 (16%), Cover 1 5 (3%). Nickel on 89 of 108 dropbacks, 4 rushers on 83. Cover 3 took 19 of 29 dropbacks in Wk 9–10. 2nd & 4–6 (runs only, 2025 + 2026, 51): Cover 3 16, Cover 2 14, Cover 4 8, Cover 1 6, Cover 6 2, so skip Cover 6 there.",
         "plays": [
             {
                 "formation": "Nickel 2-4",
                 "name": "Cover 3 Buzz Match",
                 "coverage": "1-high match, buzz rotation",
                 "frequency": "#1",
-                "description": "Slot 1. Seattle's top 1st & 10 coverage across all weeks (decided 18 Nov). Rush 4.",
+                "description": "Top coverage on 1st & 10. Rush 4.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 3 · 64 of 185 snaps (35%)"
+                },
                 "tags": [
                     "general:Base Call",
                     "when:1st & 10",
@@ -1535,8 +1570,11 @@ const gamePlanData = {
                 "coverage": "1-high match",
                 "frequency": "#1",
                 "description": "Same slot without the buzz. Use it to vary the rotation look.",
+                "source": {
+                    "t": "book",
+                    "text": "Same Cover 3 slot. Seattle charting can't split match from sky"
+                },
                 "tags": [
-                    "general:Base Call",
                     "when:2nd & 4–6"
                 ],
                 "isPrimary": false
@@ -1544,9 +1582,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "#2",
-                "description": "The 4-man pass call. Quarters to the nickel side, half away. Skip it on 2nd & 4–6.",
+                "description": "The 4-man pass call: 33 of its 45 snaps came on dropbacks. Skip it on 2nd & 4–6.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 6 · 45 of 185 snaps (24%)"
+                },
                 "tags": [
                     "when:1st & 10",
                     "general:Two-High"
@@ -1556,9 +1598,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Tampa 2",
-                "coverage": "inverted 2",
+                "coverage": "Inverted 2",
                 "frequency": "#3",
-                "description": "Cover 2 is mostly a run call and the 5-man call. Stock play is a partial substitute: no disguise or rotation.",
+                "description": "Mostly a run call: 23 of its 38 snaps were runs. Stock play is a partial substitute, no disguise or rotation.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 2 · 38 of 185 snaps (21%)"
+                },
                 "tags": [
                     "general:Two-High",
                     "when:2nd & 4–6"
@@ -1570,7 +1616,11 @@ const gamePlanData = {
                 "name": "Nickel 2 Trap",
                 "coverage": "5 rush · 2 deep",
                 "frequency": "#3",
-                "description": "The 5-man Cover 2 behind the early-down calls. Untagged, not SONIC.",
+                "description": "The 5-man Cover 2. Untagged, not SONIC.",
+                "source": {
+                    "t": "data",
+                    "text": "Behind 5+ rushers Seattle plays Cover 2 most: 28 of 67 (Wk 1–9)"
+                },
                 "tags": [
                     "general:5-Man",
                     "general:Two-High"
@@ -1580,20 +1630,29 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Cover 4 Quarters",
-                "coverage": "quarters both sides",
+                "coverage": "Quarters both sides",
                 "frequency": "#4",
                 "description": "Two-high change-up after the 1-high calls.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 4 · 29 of 185 snaps (16%)"
+                },
                 "tags": [
-                    "general:Two-High"
+                    "general:Two-High",
+                    "when:2nd & 4–6"
                 ],
                 "isPrimary": false
             },
             {
                 "formation": "Nickel 2-4",
                 "name": "Cover 4 Palms",
-                "coverage": "quarters, Palms technique",
+                "coverage": "Quarters, Palms technique",
                 "frequency": "#4",
                 "description": "Same slot. Palms trades the corner's deep quarter for the flat vs 2-man surfaces.",
+                "source": {
+                    "t": "book",
+                    "text": "Same Cover 4 slot"
+                },
                 "tags": [
                     "general:Two-High"
                 ],
@@ -1602,15 +1661,15 @@ const gamePlanData = {
         ],
         "stats": {
             "totalPlays": 7,
-            "blitzRate": "23 of 108",
-            "twoHighRate": "Nickel",
-            "stuntRate": "Rush 4"
+            "blitzRate": "21%",
+            "twoHighRate": "Nickel 82%",
+            "stuntRate": "Rush 4 77%"
         }
     },
     passingDownsMedium: {
         "label": "3rd & 4–7",
         "subtitle": "Dime down · Also 2nd & 7–10 (Nickel)",
-        "coverageNote": "3rd & 4+ = Dime. Lead with Dime 3-2 Cover 3 Buzz Match WK. Rush 4 first and pair with a stunt macro; never rush 3 on 3rd & medium. Pressure: Sand Deuce Left / Right (macros 5–6), on the Pressures tab. 2nd & 7–10 stays in Nickel: about 3 in 4 are passes. Seattle tendency, not a call (SumerSports 2026 Wk 1–9): 3rd & 4–7, 38 dropbacks, Dime, Cover 3 top, 31.6% blitz.",
+        "coverageNote": "Order = Seattle's share of all snaps here (runs + dropbacks), because the coverage is called before the snap. 3rd & 4–7 (2026 Wk 1–9, 38 dropbacks): Dime, Cover 3 is the top call, 50.0% pressure, 31.6% blitz. The data names only the top coverage here, so calls 2–6 are book order. 2nd & 7–10, 61 snaps (runs Wk 1–7 + 4-man dropbacks Wk 1–8): Cover 3 20 (33%), Cover 2 17 (28%), Cover 6 10 (16%), Cover 4 7 (11%). Never rush 3 on 3rd & medium. Pressure: Sand Deuce Left / Right (macros 5–6), on the Pressures tab.",
         "plays": [
             {
                 "formation": "Dime 3-2",
@@ -1618,6 +1677,10 @@ const gamePlanData = {
                 "coverage": "1-high match",
                 "frequency": "#1",
                 "description": "Lead call on 3rd & 4–7.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 3 is Seattle's top call · 38 dropbacks, Dime"
+                },
                 "tags": [
                     "when:3rd & 4–7",
                     "general:Base Call"
@@ -1627,9 +1690,13 @@ const gamePlanData = {
             {
                 "formation": "Dime Single Mug",
                 "name": "Cover 4 Palms",
-                "coverage": "quarters",
+                "coverage": "Quarters",
                 "frequency": "#2",
                 "description": "Two-high answer from the mug look.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12). No Seattle split below the top call"
+                },
                 "tags": [
                     "when:3rd & 4–7",
                     "general:Two-High"
@@ -1639,9 +1706,13 @@ const gamePlanData = {
             {
                 "formation": "3-3-5 Over Flex",
                 "name": "Cover 9",
-                "coverage": "half-quarter-quarter",
+                "coverage": "Half-quarter-quarter",
                 "frequency": "#3",
                 "description": "Half to the nickel side, quarters away. The mirror of PACK.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order. Sumer's Cover 6 bucket can't split PACK from STUFF"
+                },
                 "tags": [
                     "when:3rd & 4–7",
                     "general:Two-High",
@@ -1655,6 +1726,10 @@ const gamePlanData = {
                 "coverage": "FIRE · 5 rush, 3 deep",
                 "frequency": "#4",
                 "description": "Pressure with the stunt built in. 1–2 per series.",
+                "source": {
+                    "t": "mix",
+                    "text": "Seattle blitzes 31.6% here; Cover 3 behind 5+ gives −0.512 EPA (Wk 1–9)"
+                },
                 "tags": [
                     "when:3rd & 4–7",
                     "general:Pressure"
@@ -1667,6 +1742,10 @@ const gamePlanData = {
                 "coverage": "FIRE · 5 rush, 3 deep",
                 "frequency": "#5",
                 "description": "Shows two-high, rotates to three deep.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:3rd & 4–7",
                     "general:Disguise"
@@ -1679,6 +1758,10 @@ const gamePlanData = {
                 "coverage": "Man free · robber",
                 "frequency": "#6",
                 "description": "Man change-up. Save it for after zone looks.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:3rd & 4–7",
                     "general:Man Coverage"
@@ -1690,7 +1773,11 @@ const gamePlanData = {
                 "name": "Cover 3 Buzz Match",
                 "coverage": "1-high match",
                 "frequency": "2nd #1",
-                "description": "2nd & 7–10 lead call. Stay in Nickel, rush 4, add a stunt macro.",
+                "description": "2nd & 7–10 lead call. Stay in Nickel (37 of 43), rush 4, add a stunt macro.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 3 · 20 of 61 snaps (33%)"
+                },
                 "tags": [
                     "when:2nd & 7–10"
                 ],
@@ -1699,9 +1786,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Roll Cover 2 Invert",
-                "coverage": "inverted 2",
+                "coverage": "Inverted 2",
                 "frequency": "2nd #2",
-                "description": "With Tampa 2 and Nickel 2 Trap. Seattle played Cover 2 on 11 of 21 runs here (2026).",
+                "description": "Tampa 2 and Nickel 2 Trap share the slot. The run call here.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 2 · 17 of 61 snaps (28%) · 11 of 18 runs"
+                },
                 "tags": [
                     "when:2nd & 7–10",
                     "general:Two-High"
@@ -1711,9 +1802,13 @@ const gamePlanData = {
             {
                 "formation": "3-3-5 Over Flex",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "2nd #3",
-                "description": "Also from Nickel Single Mug.",
+                "description": "Also from Nickel Single Mug. All 10 came on dropbacks.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 6 · 10 of 61 snaps (16%)"
+                },
                 "tags": [
                     "when:2nd & 7–10",
                     "general:Two-High"
@@ -1723,9 +1818,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 3-3 Mint",
                 "name": "Cover 4 Palms",
-                "coverage": "quarters",
+                "coverage": "Quarters",
                 "frequency": "2nd #4",
                 "description": "Odd front, two-high.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 4 · 7 of 61 snaps (11%)"
+                },
                 "tags": [
                     "when:2nd & 7–10"
                 ],
@@ -1736,7 +1835,11 @@ const gamePlanData = {
                 "name": "Nickel Sim 2",
                 "coverage": "4-man sim · 2 deep",
                 "frequency": "2nd #5",
-                "description": "Only one corner plays a deep half; the end away drops to the hook (editor, 13 Nov).",
+                "description": "Only one corner plays a deep half; the end away drops to the hook.",
+                "source": {
+                    "t": "book",
+                    "text": "Seattle charting has no sim tags. Editor-checked 13 Nov"
+                },
                 "tags": [
                     "when:2nd & 7–10",
                     "when:✓ Editor-checked"
@@ -1754,14 +1857,18 @@ const gamePlanData = {
     passingDownsObvious: {
         "label": "3rd & 8+",
         "subtitle": "Dime down · Also 2nd & 11+",
-        "coverageNote": "Lead with Dime 3-2 Cover 6. Keep it in front; four-man rush with two deep. Five-man only with two deep behind it. Pressure: Sand Deuce Left / Right (macros 5–6), on the Pressures tab. 2nd & 11+: Nickel first, Dime as the change-up (about 1 in 3). Seattle tendency, not a call (2026 Wk 1–9): 3rd & 8+, 42 dropbacks, Dime, Cover 6 top, 21.4% blitz. Sumer's Cover 6 can't split PACK from STUFF; PACK is by play name.",
+        "coverageNote": "Order = Seattle's share of all snaps here (runs + dropbacks), because the coverage is called before the snap. 3rd & 8+ (2026 Wk 1–9, 42 dropbacks): Dime, Cover 6 is the top call, 52.4% pressure, 21.4% blitz. The data names only the top coverage, so calls 2–5 are book order. Sumer's Cover 6 can't split PACK from STUFF; PACK is by play name. 2nd & 11+, 24 snaps (4-man dropbacks Wk 1–8 + runs Wk 1–7): Cover 6 9, Cover 2 5, Cover 1 5, Cover 3 4, Cover 4 0. Nickel 12, Dime 7. Pressure: Sand Deuce Left / Right (macros 5–6), on the Pressures tab.",
         "plays": [
             {
                 "formation": "Dime 3-2",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "#1",
                 "description": "Lead call on 3rd & 8+.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 6 is Seattle's top call · 42 dropbacks, Dime"
+                },
                 "tags": [
                     "when:3rd & 8+",
                     "general:Two-High"
@@ -1771,9 +1878,13 @@ const gamePlanData = {
             {
                 "formation": "Dime Single Mug",
                 "name": "Tampa 2",
-                "coverage": "inverted 2",
+                "coverage": "Inverted 2",
                 "frequency": "#2",
-                "description": "Same slot as Cover 4 Palms and Blitz Tex 3 from this formation.",
+                "description": "Same slot as Cover 4 Palms from this formation.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12). No Seattle split below the top call"
+                },
                 "tags": [
                     "when:3rd & 8+",
                     "general:Two-High"
@@ -1783,9 +1894,13 @@ const gamePlanData = {
             {
                 "formation": "Dime Single Mug",
                 "name": "Cover 4 Palms",
-                "coverage": "quarters",
+                "coverage": "Quarters",
                 "frequency": "#2",
                 "description": "Two-high from the mug look.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:3rd & 8+"
                 ],
@@ -1794,9 +1909,13 @@ const gamePlanData = {
             {
                 "formation": "Dime 3-2",
                 "name": "Cover 4 Quarters",
-                "coverage": "quarters",
+                "coverage": "Quarters",
                 "frequency": "#3",
                 "description": "Keeps everything in front.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:3rd & 8+",
                     "general:Two-High"
@@ -1809,6 +1928,10 @@ const gamePlanData = {
                 "coverage": "5 rush · 2 deep",
                 "frequency": "#4",
                 "description": "The five-man call with two deep behind it.",
+                "source": {
+                    "t": "data",
+                    "text": "Behind 5+ rushers Seattle plays Cover 2 most: 28 of 67 (Wk 1–9)"
+                },
                 "tags": [
                     "when:3rd & 8+",
                     "general:5-Man"
@@ -1820,7 +1943,11 @@ const gamePlanData = {
                 "name": "Blitz Loop Sim 3",
                 "coverage": "4-man sim · 3 deep",
                 "frequency": "#5",
-                "description": "Research match for Seattle's 4-man overload sim (both LBs mugged one side). Who loops is not editor-checked.",
+                "description": "Match for Seattle's 4-man overload sim (both LBs mugged one side). Who loops is not editor-checked.",
+                "source": {
+                    "t": "book",
+                    "text": "Analyst research (Coach Kou), not charting"
+                },
                 "tags": [
                     "when:3rd & 8+",
                     "verify:⚑ Verify in game"
@@ -1830,29 +1957,70 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "2nd #1",
-                "description": "2nd & 11+ lead. Cover 3 Buzz Match is the same slot. Rush 4 with a stunt macro.",
+                "description": "2nd & 11+ lead. Rush 4 with a stunt macro.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 6 · 9 of 24 snaps"
+                },
                 "tags": [
-                    "when:2nd & 11+"
+                    "when:2nd & 11+",
+                    "verify:⚑ Small sample"
                 ],
                 "isPrimary": false
             },
             {
-                "formation": "Dime 3-2",
-                "name": "Cover 4 Quarters",
-                "coverage": "quarters",
+                "formation": "Dime Single Mug",
+                "name": "Tampa 2",
+                "coverage": "Inverted 2",
                 "frequency": "2nd #2",
-                "description": "Dime change-up. Tampa 2 from Dime Single Mug is the same slot. Small sample (22 dropbacks), direction only.",
+                "description": "Dime change-up, about 1 in 3 here.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 2 · 5 of 24 snaps"
+                },
                 "tags": [
                     "when:2nd & 11+",
-                    "verify:⚑ Verify in game"
+                    "verify:⚑ Small sample"
+                ],
+                "isPrimary": false
+            },
+            {
+                "formation": "Nickel 2-4",
+                "name": "Cover 1 Robber",
+                "coverage": "Man free · robber",
+                "frequency": "2nd #3",
+                "description": "Man change-up; 4 of the 5 came on dropbacks.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 1 · 5 of 24 snaps"
+                },
+                "tags": [
+                    "when:2nd & 11+",
+                    "verify:⚑ Small sample"
+                ],
+                "isPrimary": false
+            },
+            {
+                "formation": "Nickel 2-4",
+                "name": "Cover 3 Buzz Match",
+                "coverage": "1-high match",
+                "frequency": "2nd #4",
+                "description": "Fourth here. Seattle showed no Cover 4 on 2nd & 11+.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 3 · 4 of 24 snaps"
+                },
+                "tags": [
+                    "when:2nd & 11+",
+                    "verify:⚑ Small sample"
                 ],
                 "isPrimary": false
             }
         ],
         "stats": {
-            "totalPlays": 8,
+            "totalPlays": 10,
             "blitzRate": "21.4%",
             "twoHighRate": "Dime",
             "stuntRate": "Rush 4 + stunt"
@@ -1861,14 +2029,18 @@ const gamePlanData = {
     shortYardage: {
         "label": "3rd & 1–3",
         "subtitle": "Also 2nd & 1–3 · 4th & 1–3",
-        "coverageNote": "The highest blitz down. Lead with Field Sim 3. Seattle tendency, not a call (2026 Wk 1–9): 3rd & 1–3, 21 dropbacks, 47.6% blitz, 42.9% pressure, −0.755 EPA, mostly Cover 3 in Nickel. 4th & 1–2: Sam Blitz 2 (SONIC). 2nd & 1–3 is unchanged from v11 and flagged: 19 runs is too few to act on.",
+        "coverageNote": "Order = Seattle's share of all snaps here (runs + dropbacks), because the coverage is called before the snap. 3rd & 1–3: the highest blitz down. 2026 Wk 1–9, 21 dropbacks: 47.6% blitz, 42.9% pressure, −0.755 EPA, mostly Cover 3 in Nickel. Runs (2025 + 2026, 41): Cover 3 21, Cover 1 8, Cover 0 7, Cover 2 3. Cover 0 stays a constraint only. 2nd & 1–3 runs (2025 + 2026, 52): Cover 2 20, Cover 3 19, Cover 4 5, Cover 6 3, Cover 1 3. 4th & short: 9 plays in 2026, too few to order.",
         "plays": [
             {
                 "formation": "Nickel Double Mug",
                 "name": "Field Sim 3",
                 "coverage": "4-man sim · 3 deep",
                 "frequency": "#1",
-                "description": "The Nose does not contain. Flip SS2/FS so the FS plays the middle third, as Seattle does (editor, 13 Nov).",
+                "description": "The Nose does not contain. Flip SS2/FS so the FS plays the middle third, as Seattle does.",
+                "source": {
+                    "t": "mix",
+                    "text": "Cover 3 is top (21 of 41 runs, most dropbacks). Sim choice: analyst research"
+                },
                 "tags": [
                     "when:3rd & 1–3",
                     "when:✓ Editor-checked"
@@ -1881,6 +2053,10 @@ const gamePlanData = {
                 "coverage": "FIRE · 5 rush, 3 deep",
                 "frequency": "#2",
                 "description": "Safety pressure from the mug look.",
+                "source": {
+                    "t": "mix",
+                    "text": "Cover 3 behind a blitz; Seattle blitzes 47.6% here"
+                },
                 "tags": [
                     "when:3rd & 1–3",
                     "general:Pressure"
@@ -1890,9 +2066,13 @@ const gamePlanData = {
             {
                 "formation": "4-2-5 Over G",
                 "name": "Mike SS 3",
-                "coverage": "5 rush, 3 deep",
+                "coverage": "NAIL · 5 rush, 3 deep",
                 "frequency": "#3",
                 "description": "Mike + SS from the nickel spot rush; RE drops to a hook (verified 5 Nov).",
+                "source": {
+                    "t": "mix",
+                    "text": "Cover 3 behind a blitz; Seattle blitzes 47.6% here"
+                },
                 "tags": [
                     "when:3rd & 1–3",
                     "general:Pressure"
@@ -1904,7 +2084,11 @@ const gamePlanData = {
                 "name": "Cover 1 Robber",
                 "coverage": "Man free · robber",
                 "frequency": "#4",
-                "description": "Man change-up.",
+                "description": "Second coverage on 3rd & short.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 1 · 8 of 41 runs, second most"
+                },
                 "tags": [
                     "when:3rd & 1–3",
                     "general:Man Coverage"
@@ -1916,7 +2100,11 @@ const gamePlanData = {
                 "name": "Cover 1 Hole",
                 "coverage": "Man free · hole player",
                 "frequency": "#5",
-                "description": "Mug look with man behind it.",
+                "description": "Same Cover 1 slot from the mug look.",
+                "source": {
+                    "t": "book",
+                    "text": "Same Cover 1 slot"
+                },
                 "tags": [
                     "when:3rd & 1–3",
                     "general:Man Coverage"
@@ -1929,6 +2117,10 @@ const gamePlanData = {
                 "coverage": "FIRE · 5 rush, 3 deep",
                 "frequency": "#6",
                 "description": "Base-front pressure.",
+                "source": {
+                    "t": "mix",
+                    "text": "Cover 3 fire zone; base front is book choice"
+                },
                 "tags": [
                     "when:3rd & 1–3",
                     "general:Pressure"
@@ -1938,9 +2130,13 @@ const gamePlanData = {
             {
                 "formation": "4-2-5 Under",
                 "name": "Sam Blitz 2",
-                "coverage": "5 rush, 2 deep",
+                "coverage": "SONIC · 5 rush, 2 deep",
                 "frequency": "4th",
                 "description": "4th & 1–2. The safety is the 5th rusher from a base front.",
+                "source": {
+                    "t": "book",
+                    "text": "Book (v11). 9 plays in 2026, too few to order"
+                },
                 "tags": [
                     "when:4th & 1–2",
                     "general:5-Man"
@@ -1953,8 +2149,28 @@ const gamePlanData = {
                 "coverage": "Goal line · gap",
                 "frequency": "GL",
                 "description": "Goal line and 4th & inches. GL Man and Gaps All are the same slot.",
+                "source": {
+                    "t": "book",
+                    "text": "Book (v11). No goal-line split in the data"
+                },
                 "tags": [
                     "when:Goal Line"
+                ],
+                "isPrimary": false
+            },
+            {
+                "formation": "4-2-5 Under",
+                "name": "Cover 2 Invert",
+                "coverage": "Inverted 2",
+                "frequency": "2nd #1",
+                "description": "2nd & 1–3 co-lead. Seattle's 2026 lean: 11 of 19 runs.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 2 · 20 of 52 runs"
+                },
+                "tags": [
+                    "when:2nd & 1–3",
+                    "verify:⚑ Small sample"
                 ],
                 "isPrimary": false
             },
@@ -1963,19 +2179,27 @@ const gamePlanData = {
                 "name": "Cover 3 Match",
                 "coverage": "1-high match",
                 "frequency": "2nd #1",
-                "description": "2nd & 1–3 lead (v11 order, flag only).",
+                "description": "2nd & 1–3 co-lead. Alternate with Cover 2 Invert.",
+                "source": {
+                    "t": "data",
+                    "text": "Cover 3 · 19 of 52 runs"
+                },
                 "tags": [
                     "when:2nd & 1–3",
-                    "verify:⚑ Verify in game"
+                    "verify:⚑ Small sample"
                 ],
                 "isPrimary": false
             },
             {
                 "formation": "4-2-5 Under",
                 "name": "Cover 3 Sky WK",
-                "coverage": "sky rotation",
-                "frequency": "2nd #2",
-                "description": "2nd & 1–3. Then Field Sim 3, Will Go Fire 3, and LB DE Twist 3 (Nickel Load Mug).",
+                "coverage": "Sky rotation",
+                "frequency": "2nd #3",
+                "description": "Safety fits the run. Then Field Sim 3 or Will Go Fire 3.",
+                "source": {
+                    "t": "book",
+                    "text": "Same Cover 3 family. Charting can't split match from sky"
+                },
                 "tags": [
                     "when:2nd & 1–3",
                     "verify:⚑ Verify in game"
@@ -1984,7 +2208,7 @@ const gamePlanData = {
             }
         ],
         "stats": {
-            "totalPlays": 10,
+            "totalPlays": 11,
             "blitzRate": "47.6%",
             "twoHighRate": "Nickel",
             "stuntRate": "Sim first"
@@ -1993,7 +2217,7 @@ const gamePlanData = {
     redZone: {
         "label": "Red Zone",
         "subtitle": "Inside the 20",
-        "coverageNote": "Lead with Cover 3 Buzz Match, then the Mint sim. Seattle tendency, not a call (2026 Wk 1–9): red zone is Seattle's only positive-EPA situation (+0.302, 17.9% blitz). Bunch here is still SQUAT.",
+        "coverageNote": "No Seattle coverage split for the red zone, so this is book order (v12). What the data does say (2026 Wk 1–9): red zone is Seattle's only positive-EPA situation (+0.302), with 17.9% blitz. Bunch here is still SQUAT.",
         "plays": [
             {
                 "formation": "Nickel 2-4",
@@ -2001,6 +2225,10 @@ const gamePlanData = {
                 "coverage": "1-high match",
                 "frequency": "#1",
                 "description": "Lead red-zone call.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12). No red-zone coverage split"
+                },
                 "tags": [
                     "when:Red Zone",
                     "general:Base Call"
@@ -2013,6 +2241,10 @@ const gamePlanData = {
                 "coverage": "4-man sim",
                 "frequency": "#2",
                 "description": "Sim pressure from the odd front.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:Red Zone",
                     "general:Sim"
@@ -2022,9 +2254,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 3-3 Mint",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "#3",
                 "description": "Two-high from Mint.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:Red Zone",
                     "general:Two-High"
@@ -2034,9 +2270,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Tampa 2",
-                "coverage": "inverted 2",
+                "coverage": "Inverted 2",
                 "frequency": "#4",
                 "description": "Inverted two-high.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:Red Zone",
                     "general:Two-High"
@@ -2049,6 +2289,10 @@ const gamePlanData = {
                 "coverage": "Man free · robber",
                 "frequency": "#5",
                 "description": "Man change-up.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:Red Zone",
                     "general:Man Coverage"
@@ -2061,6 +2305,10 @@ const gamePlanData = {
                 "coverage": "Man free · press",
                 "frequency": "#6",
                 "description": "Press man change-up.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:Red Zone",
                     "general:Man Coverage"
@@ -2078,14 +2326,18 @@ const gamePlanData = {
     twoMinute: {
         "label": "2-Minute",
         "subtitle": "Hurry-up · Shot plays",
-        "coverageNote": "Keep it in front. Tampa 2 Drop is the prevent call. Zero Blitz is a constraint only: 1 per series at most.",
+        "coverageNote": "No Seattle data for 2-minute, so this is book order (v12). Keep it in front. Tampa 2 Drop is the prevent call. Zero Blitz is a constraint only: 1 per series at most.",
         "plays": [
             {
                 "formation": "Dime 3-2",
                 "name": "Cover 4 Quarters",
-                "coverage": "quarters",
+                "coverage": "Quarters",
                 "frequency": "#1",
                 "description": "Lead 2-minute call.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12). No 2-minute data"
+                },
                 "tags": [
                     "when:2-Minute",
                     "general:Two-High"
@@ -2098,6 +2350,10 @@ const gamePlanData = {
                 "coverage": "1-high match",
                 "frequency": "#2",
                 "description": "1-high change-up.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:2-Minute"
                 ],
@@ -2106,9 +2362,13 @@ const gamePlanData = {
             {
                 "formation": "Nickel 2-4",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "#3",
                 "description": "When they stay in 11.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:2-Minute",
                     "general:Two-High"
@@ -2121,6 +2381,10 @@ const gamePlanData = {
                 "coverage": "Prevent · inverted 2",
                 "frequency": "#4",
                 "description": "The prevent call.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:Prevent"
                 ],
@@ -2132,6 +2396,10 @@ const gamePlanData = {
                 "coverage": "Cover 0",
                 "frequency": "#5",
                 "description": "Constraint only. No deep safety.",
+                "source": {
+                    "t": "book",
+                    "text": "Book (v12). Cover 0 is a constraint by rule"
+                },
                 "tags": [
                     "when:Constraint",
                     "avoid:Repeat"
@@ -2147,6 +2415,7 @@ const gamePlanData = {
         }
     },
     airRaid: {
+        legacy: true,
         label: "vs Air Raid",
         subtitle: "4-5 Wide, Mesh/Levels",
         coverageNote: "ANTI-AIR RAID: Cover 6 (25% - MANDATORY vs trips), Cover 3 Match (25%), Cover 4 Quarters (20%), Tampa 2 (15%), Cover 4 Palms (10%), Fire Zone (5%).",
@@ -2223,6 +2492,7 @@ const gamePlanData = {
         }
     },
     veerShoot: {
+        legacy: true,
         label: "vs Veer & Shoot",
         subtitle: "RPO, Zone Read, Tempo",
         coverageNote: "ANTI-VEER: Cover 3 Match (30% - PRIMARY), Cover 6 (22%), Cover 4 Quarters (18%), Mint Cover 3 Sky (15%), Cover 1 w/ Spy (10%), Scrape Exchange (5%).",
@@ -2299,6 +2569,7 @@ const gamePlanData = {
         }
     },
     runDefense: {
+        legacy: true,
         label: "Run Defense",
         subtitle: "Run-Heavy, Power/Zone | 2025: #1 in NFL (75.7 ypg, 3.3 ypc)",
         coverageNote: "RUN STOP FOCUS: Straight 4-Man (75%), Pirate Stunt (15%), Exit Stunt (10%). Pair with Cover 3 Match (35%), Cover 3 Sky (30%), Cover 2 Invert (20%), Cover 1 Hole (10%), Cover 4 (5%). 2025 DOMINANCE: Allowed only 2 rushing TDs all season despite 4th-highest light box rate (50.9%).",
@@ -2359,14 +2630,18 @@ const gamePlanData = {
     vsHeavyJumbo: {
         "label": "vs Heavy",
         "subtitle": "12 / 21 / 13 personnel",
-        "coverageNote": "Base fronts vs heavy sets. Seattle tendency, not a call (2026 Wk 1–9): Seattle blitzed most vs 13 personnel (34.6%, 26 dropbacks).",
+        "coverageNote": "No Seattle coverage split by personnel, so this is book order (v12). What the data does say (2026 Wk 1–9): Seattle blitzed most vs 13 personnel (34.6%, 26 dropbacks).",
         "plays": [
             {
                 "formation": "4-2-5 Under",
                 "name": "Cover 2 Invert",
-                "coverage": "inverted 2",
+                "coverage": "Inverted 2",
                 "frequency": "#1",
                 "description": "Safeties fit the run, corners deep halves.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12). No personnel split"
+                },
                 "tags": [
                     "when:vs 12/21/13",
                     "general:Run Support"
@@ -2376,9 +2651,13 @@ const gamePlanData = {
             {
                 "formation": "4-2-5 Over G",
                 "name": "Cover 6",
-                "coverage": "quarter-quarter-half",
+                "coverage": "Quarter-quarter-half",
                 "frequency": "#2",
                 "description": "Split-field vs heavy.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:vs 12/21/13"
                 ],
@@ -2390,6 +2669,10 @@ const gamePlanData = {
                 "coverage": "Two-deep",
                 "frequency": "#3",
                 "description": "Two-high from Over G.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:vs 12/21/13"
                 ],
@@ -2401,6 +2684,10 @@ const gamePlanData = {
                 "coverage": "5 rush · 2 deep",
                 "frequency": "#4",
                 "description": "Five-man Cover 2. Rushers not checked against play art.",
+                "source": {
+                    "t": "data",
+                    "text": "Seattle blitzes 34.6% vs 13; Cover 2 is its top shell behind 5+"
+                },
                 "tags": [
                     "general:5-Man",
                     "verify:⚑ Verify in game"
@@ -2410,9 +2697,13 @@ const gamePlanData = {
             {
                 "formation": "4-2-5 Under",
                 "name": "Cover 3 Sky WK",
-                "coverage": "sky rotation",
+                "coverage": "Sky rotation",
                 "frequency": "#5",
                 "description": "Safety fits the run.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:vs 12/21/13",
                     "general:Run Support"
@@ -2422,9 +2713,13 @@ const gamePlanData = {
             {
                 "formation": "4-2-5 Under",
                 "name": "Cover 4 Quarters",
-                "coverage": "quarters",
+                "coverage": "Quarters",
                 "frequency": "#6",
                 "description": "Two-high, play-action safe.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "when:vs 12/21/13"
                 ],
@@ -2433,9 +2728,13 @@ const gamePlanData = {
             {
                 "formation": "4-2-5 Under",
                 "name": "Sam Blitz 2",
-                "coverage": "5 rush, 2 deep",
+                "coverage": "SONIC · 5 rush, 2 deep",
                 "frequency": "#7",
                 "description": "Safety is the 5th rusher.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "general:5-Man"
                 ],
@@ -2447,6 +2746,10 @@ const gamePlanData = {
                 "coverage": "FIRE · 5 rush, 3 deep",
                 "frequency": "#8",
                 "description": "Base-front fire zone.",
+                "source": {
+                    "t": "book",
+                    "text": "Book order (v12)"
+                },
                 "tags": [
                     "general:Pressure"
                 ],
@@ -2461,6 +2764,7 @@ const gamePlanData = {
         }
     },
     formationAdjustments: {
+        legacy: true,
         label: "Formation Adjustments",
         subtitle: "3x1, 2x2, Empty, Y-Attached",
         coverageNote: "STRENGTH RULES: Field = wide side. Boundary = short side. Strength to field = better for Cover 6 (Cover 4 to field). Strength to boundary = tighter windows, more Cover 3 Sky with SS force.",
@@ -3474,6 +3778,7 @@ const personnelData = {
                         description: "No stock play. Call Show SS Sim 2 or Roll Cover 2 Invert, then fire macro 5 (Sand Deuce Left) or 6 (Sand Deuce Right). Weak safety + SLB2 blitz, the end away from the call drops, both corners play the flats (editor-checked 4 Nov). Set it away from the Nickel. Change-of-strength motion kills the pressure; Deuce coverage stays live.",
                         tags: ["when:3rd & long", "when:✓ Editor-checked", "verify:⚑ Homes not in Build v11"],
                         coverage: "Deuce · 4 under, 2 deep",
+                        source: { t: "book", text: "Your build (v12). Seattle charting has no pressure names; Cover 2 is its top shell behind 5+ (28 of 67)" },
                         isPrimary: true
                     },
                     {
@@ -3485,6 +3790,7 @@ const personnelData = {
                         description: "Base play SS 2 Trap (Seahawks book) + the Sand Deuce macro (slb2: Blitz, the Dime) + RE hot route to Vert Hook. 5 rush: LE, NT, DT, SS2, Dime. One direction only; the mirror needs the play flipped and its own macro. Not yet run in practice mode.",
                         tags: ["when:3rd & long", "verify:⚑ Untested in practice"],
                         coverage: "Deuce · 4 under, 2 deep",
+                        source: { t: "book", text: "Your Madden build (v12). Untested" },
                         isPrimary: false
                     },
                     {
@@ -3550,6 +3856,7 @@ const personnelData = {
                         description: "No stock play. Call Show SS Sim 2 or Roll Cover 2 Invert, then fire macro 5 (Sand Deuce Left) or 6 (Sand Deuce Right). Weak safety + SLB2 blitz, the end away from the call drops, both corners play the flats (editor-checked 4 Nov). Set it away from the Nickel. Change-of-strength motion kills the pressure; Deuce coverage stays live.",
                         tags: ["when:3rd & long", "when:✓ Editor-checked", "verify:⚑ Homes not in Build v11"],
                         coverage: "Deuce · 4 under, 2 deep",
+                        source: { t: "book", text: "Your build (v12). Seattle charting has no pressure names; Cover 2 is its top shell behind 5+ (28 of 67)" },
                         isPrimary: true
                     },
                     {
@@ -3561,6 +3868,7 @@ const personnelData = {
                         description: "Base play SS 2 Trap (Seahawks book) + the Sand Deuce macro (slb2: Blitz, the Dime) + RE hot route to Vert Hook. 5 rush: LE, NT, DT, SS2, Dime. One direction only; the mirror needs the play flipped and its own macro. Not yet run in practice mode.",
                         tags: ["when:3rd & long", "verify:⚑ Untested in practice"],
                         coverage: "Deuce · 4 under, 2 deep",
+                        source: { t: "book", text: "Your Madden build (v12). Untested" },
                         isPrimary: false
                     },
                     {
@@ -3944,6 +4252,7 @@ const personnelData = {
                             <span class="formation-tag">${play.formation}</span>
                             <div class="play-name">${play.name}<span class="pressure-type">${play.type}</span></div>
                             <div class="coverage-type">${play.coverage}</div>
+                            ${sourceHTML(play.source || { t: 'none', text: 'Percentage is an unsourced plan target' })}
                         </div>
                         <div class="frequency">${play.frequency}</div>
                     </div>
@@ -4043,6 +4352,13 @@ const personnelData = {
             }
         }
 
+        // Source line on each card: where the call comes from.
+        const SOURCE_LABEL = { data: 'Seattle data', mix: 'Seattle data + book', book: 'Your book', none: 'No source' };
+        function sourceHTML(src) {
+            const s = src || { t: 'none', text: 'Unsourced legacy content' };
+            return `<div class="src src-${s.t}"><span class="src-kind">${SOURCE_LABEL[s.t]}</span> ${s.text}</div>`;
+        }
+
         function renderSituationSelector() {
             const selector = document.getElementById('situationSelector');
             selector.innerHTML = '';
@@ -4054,8 +4370,9 @@ const personnelData = {
                 btn.className = `situation-btn ${key === currentSituation ? 'active' : ''}`;
                 btn.setAttribute('aria-pressed', key === currentSituation ? 'true' : 'false');
                 btn.innerHTML = `
-                    <div class="title">${situation.label}</div>
+                    <div class="title">${situation.label}${situation.legacy ? '<span class="legacy-mark" aria-label=" (unsourced)">⚑</span>' : ''}</div>
                 `;
+                if (situation.legacy) btn.classList.add('legacy');
                 btn.onclick = () => {
                     currentSituation = key;
                     currentView = 'coverages'; // Reset to coverages when changing situations
@@ -4173,6 +4490,9 @@ const personnelData = {
             updateFilterSummary();
             
             grid.innerHTML = '';
+            if (gamePlanData[currentSituation].legacy) {
+                grid.insertAdjacentHTML('beforeend', `<div class="legacy-banner"><strong>⚑ Unsourced legacy tab</strong>These plays and percentages predate the source of truth and have no Seattle data behind them. Study only; don't call from this tab mid-game.</div>`);
+            }
 
             playsToShow.forEach((play, index) => {
                 const card = document.createElement('div');
@@ -4238,6 +4558,7 @@ const personnelData = {
                             <span class="formation-tag">${play.formation}</span>
                             <div class="play-name">${play.name}</div>
                             <div class="coverage-type">${play.coverage}</div>
+                            ${sourceHTML(play.source)}
                         </div>
                         <div class="frequency">${play.frequency}</div>
                     </div>
